@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MTProto WebSocket bridge — Telegram only"
+            android:textColor="#8AB4F8"
+            android:textSize="13sp"
+            android:layout_marginBottom="18dp" />
+
+        <!-- Status card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvStatusDot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="●"
+                android:textColor="#9E9E9E"
+                android:textSize="18sp"
+                android:paddingEnd="10dp" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stopped"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnToggle"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:text="Start proxy"
+            android:textSize="16sp"
+            android:backgroundTint="#2AABEE"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:text="Connect Telegram"
+            android:textSize="16sp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnCopy"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:text="Copy proxy link"
+            android:textSize="14sp"
+            android:backgroundTint="#37474F"
+            android:textColor="#B0BEC5" />
+
+        <TextView
+            android:id="@+id/tvLink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#78909C"
+            android:textSize="12sp"
+            android:maxLines="2"
+            android:ellipsize="middle"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SETTINGS"
+            android:textColor="#607D8B"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Listen port"
+                android:textColor="#B0BEC5"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:text="1443"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2AABEE" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="MTProto secret"
+                android:textColor="#B0BEC5"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvSecret"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:ellipsize="middle"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnRegen"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:text="Regenerate"
+                android:textSize="13sp"
+                android:backgroundTint="#37474F"
+                android:textColor="#B0BEC5" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Fake TLS domain (optional)"
+                android:textColor="#B0BEC5"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etDomain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:hint="e.g. example.com"
+                android:textColorHint="#546E7A"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2AABEE" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <Switch
+                android:id="@+id/swCfproxy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cloudflare proxy fallback"
+                android:textColor="#E0E0E0"
+                android:checked="true" />
+
+            <Switch
+                android:id="@+id/swH2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="HTTP/2 media (faster downloads)"
+                android:textColor="#E0E0E0"
+                android:checked="true" />
+
+            <Switch
+                android:id="@+id/swBoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Start on boot"
+                android:textColor="#E0E0E0"
+                android:checked="false" />
+
+            <Switch
+                android:id="@+id/swVerbose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Verbose logging"
+                android:textColor="#E0E0E0"
+                android:checked="false" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="Save settings"
+            android:textSize="15sp"
+            android:backgroundTint="#37474F"
+            android:textColor="#B0BEC5" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            android:text="How to use: tap “Start proxy”, then “Connect Telegram” — Telegram will ask to enable the proxy. Only Telegram traffic uses it; other apps are unaffected. Keep the app running (its notification keeps Android from killing it)."
+            android:textColor="#546E7A"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
